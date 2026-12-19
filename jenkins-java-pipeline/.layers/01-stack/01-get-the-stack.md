@@ -16,7 +16,7 @@ mkdir -p ~/byte-layers/jenkins/pipeline
 Les fichiers de la stack sont publiés dans le dépôt de ce lab, sous un tag qui fige leur version. La commande suivante télécharge l'archive de ce tag avec `curl`, et la décompresse avec `tar` en ne gardant que le dossier `stack/` :
 
 ```exec "Télécharger la stack"
-cd ~/byte-layers/jenkins/pipeline && curl -sSL https://github.com/byte-layers/courses-jenkins/archive/refs/tags/jenkins-java-pipeline/v1.tar.gz | tar -xz --strip-components=2 courses-jenkins-jenkins-java-pipeline-v1/jenkins-java-pipeline/stack
+cd ~/byte-layers/jenkins/pipeline && curl -sSL https://github.com/byte-layers/courses-jenkins/archive/refs/tags/jenkins-java-pipeline/v3.tar.gz | tar -xz --strip-components=2 courses-jenkins-jenkins-java-pipeline-v3/jenkins-java-pipeline/stack
 ```
 
 | Morceau | Rôle |

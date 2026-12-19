@@ -1,8 +1,7 @@
 name: layers-jenkins
 
 x-agent: &agent
-  build: ./agent
-  image: layers-jenkins-agent:local     # construite une fois, pour les deux agents
+  image: layers-jenkins-agent:local     # une seule image pour les deux agents
   init: true
   restart: unless-stopped
   secrets: [agent_connector_password]
@@ -27,6 +26,7 @@ services:
 
   agent1:
     <<: *agent
+    build: ./agent                      # construit l'image des deux agents ; deux builds simultanés du même tag échouent
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock   # lab seulement : l'agent pilote le moteur Docker de l'hôte
       - caches:/home/jenkins/caches                 # dépôt Maven et bases des scanners, partagés
@@ -39,6 +39,7 @@ services:
 
   agent2:
     <<: *agent
+    pull_policy: never                  # reprend l'image construite pour agent1, sans la chercher sur Docker Hub
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock   # lab seulement : l'agent pilote le moteur Docker de l'hôte
       - caches:/home/jenkins/caches                 # dépôt Maven et bases des scanners, partagés
