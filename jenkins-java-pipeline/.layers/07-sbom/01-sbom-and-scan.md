@@ -132,6 +132,8 @@ Finished: UNSTABLE
 
 Le build est jaune : `UNSTABLE`. À la date d'écriture de ce lab, grype trouve 163 vulnérabilités dans l'image, dont 15 critiques et 21 élevées. Ouvrez l'onglet **Grype Warnings** : les critiques ne sont pas dans Ubuntu ni dans le JRE, mais dans deux bibliothèques Java, Tomcat embarqué et Spring MVC. Ce sont les mêmes familles qu'osv-scanner avait signalées sur le `pom.xml`. PetClinic est épinglé sur un commit qui a quelques mois, et ses dépendances ont eu des correctifs depuis.
 
+Vous lirez sans doute des chiffres plus élevés. Comme pour osv-scanner, de nouvelles failles sont publiées chaque semaine sur des versions qui, elles, ne changent pas. Quelques semaines après l'écriture de ce lab, le même pipeline trouvait 297 vulnérabilités, dont 20 critiques ; ces critiques étaient toujours dans Tomcat embarqué et Spring MVC.
+
 🏢 Le correctif ne se fait pas dans le pipeline, mais dans le code : monter la version de Spring Boot dans le `pom.xml`, ce qui entraîne Tomcat et Spring MVC. Le pipeline a fait son travail : il a vu le problème, il l'a rendu visible, et il garde la SBOM pour la prochaine faille.
 
 Téléchargez enfin la SBOM depuis **Build Artifacts**, et ouvrez-la : chaque composant y figure avec son nom, sa version et un identifiant normalisé, le **purl** (*package URL*), comme `pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.22`.

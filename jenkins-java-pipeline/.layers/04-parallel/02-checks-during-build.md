@@ -60,11 +60,12 @@ cd ~/byte-layers/jenkins/pipeline/petclinic && git commit -am "Run the checks wh
 
 > **🧪 Manip — mesurer le gain**
 >
-> 1. Attendez la fin du build, puis relevez sa durée.
-> 2. Comparez-la avec celle que vous avez notée.
-> 3. Dans **Pipeline Overview**, regardez quelle branche finit en dernier.
+> 1. Attendez la fin du build que votre push a déclenché. Ne retenez pas sa durée : ce premier build peut être plus lent que les suivants.
+> 2. Relancez-en un second avec **Build Now**, attendez sa fin, puis relevez sa durée.
+> 3. Comparez-la avec celle que vous avez notée avant le changement.
+> 4. Dans **Pipeline Overview**, regardez quelle branche finit en dernier.
 >
-> *Observé à l'écriture de ce lab, caches remplis : 58 s avant, 37 s après. La branche de compilation est la plus longue ; les scanners finissent pendant qu'elle tourne. Le build dure désormais à peu près le checkout plus la compilation : les contrôles ne coûtent presque plus rien en temps.*
+> *Observé à l'écriture de ce lab, caches remplis : 58 s avant, 37 s après. Vos durées dépendent de votre poste ; c'est l'écart entre les deux qui compte. La branche de compilation est la plus longue ; les scanners finissent pendant qu'elle tourne. Le build dure désormais à peu près le checkout plus la compilation : les contrôles ne coûtent presque plus rien en temps.*
 
 ```verify
 D="$HOME/byte-layers/jenkins/pipeline/petclinic"
