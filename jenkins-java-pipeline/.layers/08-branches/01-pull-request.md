@@ -46,7 +46,7 @@ Stage "Construire l'image" skipped due to when conditional
 Stage "SBOM et scan de l'image" skipped due to when conditional
 ```
 
-Lancez la vérification avant de fusionner la pull request, à la section suivante : une fois la pull request fusionnée, Jenkins retire son sous-job.
+Lancez la vérification avant de fusionner la pull request : elle lit le dernier build de `PR-1`. Une fois la pull request fusionnée, Jenkins ne construit plus ce sous-job. Il reste visible, désactivé, avec ses anciens builds : `jobs.yaml` garde jusqu'à cinq sous-jobs dont la branche ou la pull request n'existe plus (`numToKeep(5)`).
 
 ```verify
 P=$(cat "$HOME/byte-layers/jenkins/pipeline/stack/secrets/jenkins_admin_password" 2>/dev/null)

@@ -35,6 +35,8 @@ Si vous voulez garder votre `Jenkinsfile`, copiez-le maintenant hors de `~/byte-
 
 La commande `docker compose down` arrête et supprime les conteneurs et le réseau de la stack. L'option `-v` supprime aussi ses volumes nommés : la configuration et l'historique de Jenkins, le dépôt Gitea, les JAR de Reposilite, les images du registre, et le cache des agents, dont les 3 Go de la base de grype.
 
+⚠️ Attendez d'abord qu'aucun build ne tourne dans Jenkins. Maven et les scanners tournent dans des conteneurs que Compose ne connaît pas : si vous arrêtez la stack pendant un build, ils restent en marche, et Docker refuse de supprimer les volumes et le réseau qu'ils utilisent (`Resource is still in use`). Si cela vous arrive, supprimez ces conteneurs avec `docker rm -f $(docker ps -q --filter volume=layers-jenkins_caches)`, puis relancez la commande ci-dessous.
+
 ```exec "Arrêter la stack et supprimer ses volumes"
 cd ~/byte-layers/jenkins/pipeline/stack && docker compose down -v
 ```
@@ -61,7 +63,7 @@ Restent les images téléchargées : Maven, les quatre scanners, syft et grype, 
 docker image rm maven:3.9.16-eclipse-temurin-17-noble maven:3.9.16-eclipse-temurin-21-noble maven:3.9.16-eclipse-temurin-25-noble semgrep/semgrep:1.181.1 ghcr.io/google/osv-scanner:v2.6.0 checkmarx/kics:v2.2.0 zricethezav/gitleaks:v8.30.1 anchore/syft:v1.54.1-debug anchore/grype:v0.120.1-debug gitea/gitea:28.2.0 dzikoysk/reposilite:3.6.4 registry:3.1.1 eclipse-temurin:21.0.13_9-jre-noble jenkins/jenkins:2.580.2-lts-jdk21 jenkins/inbound-agent:3395.v6e5377b_0fb_3c-2-jdk21
 ```
 
-Une image utilisée par un conteneur d'un autre projet ne sera pas supprimée : Docker le signale, et continue avec les suivantes.
+Docker peut répondre `No such image` pour les trois dernières, `eclipse-temurin`, `jenkins/jenkins` et `jenkins/inbound-agent` : ce sont les images de base des `Dockerfile`, et il n'y a alors rien à supprimer. Une image utilisée par un conteneur d'un autre projet ne sera pas supprimée non plus : Docker le signale, et continue avec les suivantes.
 
 ## Supprimer le dossier du lab
 
